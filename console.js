@@ -71,7 +71,7 @@ const portrait = dwight
   .join("\n");
 
 console.log(
-  "%c%s\n%cASCII art from https://asciiart.website/\nYes, the only JS on this website was used for this.",
+  "%c%s\n%cEnjoy inspecting!\nASCII art credit from: https://asciiart.website/",
   "font-family: monospace; line-height: 1; color: black; background: antiquewhite",
   portrait,
   "font-size: 11px; color: #9fd8b4",
