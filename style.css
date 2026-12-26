@@ -1,305 +1,223 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/Figtree.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
-  --base-color: rgb(250, 194, 145, 0.8);
-}
-
-@font-face {
-  font-family: MichromaRegular;
-  src: url("fonts/Michroma-Regular.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: Chakra;
-  src: url("fonts/ChakraPetch-Regular.ttf") format("truetype");
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-#look-at-my-fancy-css {
-  margin-top: 0.6em;
-  animation: pulse 1s ease-in-out infinite;
-  font-family: "Comic Sans MS";
-  text-shadow: 2px 2px 0 hotpink;
-  letter-spacing: 0.1em;
-  background: linear-gradient(90deg, cyan, magenta);
-  display: inline-block;
-  list-style-position: inside;
-  cursor:
-    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><text y="28" font-size="28">✨</text></svg>'),
-    auto;
-}
-
-::selection {
-  background: var(--base-color);
-}
-
-* {
-  font-family: Chakra, Verdana, Geneva, Tahoma, sans-serif;
+  color-scheme: dark;
+  --accent: #9fd8b4;
+  --text: antiquewhite;
 }
 
 html {
+  font-size: clamp(1rem, 0.9rem + 0.25vw, 1.5rem);
   background-color: black;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-
-html,
-body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
+  scrollbar-gutter: stable;
 }
 
 body {
-  min-height: 100vh;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vh, 6rem) 1.5rem;
+  color: var(--text);
+  font-family: "Figtree", Verdana, sans-serif;
+  line-height: 1.6;
 }
 
-p {
-  text-align: justify;
-  font-size: 1.3em;
-}
-
-a {
-  color: orangered;
-}
-
-b {
-  font-style: italic;
-}
-
-img {
-  max-width: 100%;
-}
-
-header > h1 {
-  font-size: 3.75rem;
-  font-family: MichromaRegular, Verdana, Geneva, Tahoma, sans-serif;
-  font-weight: bold;
-  text-align: center;
-  color: antiquewhite;
-  margin: 0;
-  width: 100%;
-  height: 100%;
-}
-
-header {
-  padding-bottom: 1em;
-  display: block;
-  position: relative;
-}
-
-nav {
-  gap: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-nav > a {
-  color: antiquewhite;
-  font-weight: bold;
-  text-decoration: none;
-  font-family: MichromaRegular, Verdana, Geneva, Tahoma, sans-serif;
-  font-size: 1.3rem;
-}
-
-section > h2 {
-  display: block;
-  text-align: center;
-  font-size: 2rem;
-  margin: auto;
-}
-
-.about-main p + p {
-  margin-top: 1rem;
-}
-
-li {
-  font-size: 1.3rem;
-}
-
-.home-main section {
-  padding: 1em;
-  margin: 1em;
-  background-color: white;
-  border-radius: 6px;
-}
-
-.contact {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-figure {
-  margin-left: 0;
-}
-
-.about-photo {
-  background-color: white;
-  font-size: 1.3em;
-  text-align: center;
-}
-
-caption {
-  font-weight: bold;
-  font-style: italic;
-  border: 1px dotted black;
-}
-
-.about-main section {
-  background-color: white;
-  margin-top: 1rem;
-  margin-bottom: 5rem;
-  padding: 1rem;
-}
-
-.about-main section h2 {
-  text-align: center;
+::selection {
+  background: var(--accent);
   color: black;
 }
 
-.about-main p {
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-left: 1%;
-  padding-right: 1%;
-  font-size: 1.3em;
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
 }
 
-.about-main h3 {
-  margin: 0.7em;
-  font-size: 1.5em;
-  border-bottom: 1px solid black;
+h1 {
+  font-size: 2rem;
 }
 
-.technologies-and-languages li {
-  font-size: 1.7rem;
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+p {
+  margin: 0;
+}
+
+section {
+  margin-top: 2rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.in-page-nav {
+  margin-top: 0.75rem;
 }
 
 .in-page-nav a {
-  border-bottom: 3px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
   transition: border-color 0.3s ease-in-out;
 }
 
 .in-page-nav a[aria-current="page"] {
-  border-color: var(--base-color);
+  border-color: var(--accent);
 }
 
-/* hover  */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.contact a {
+  transition: transform 0.2s ease-out;
+}
+
+.contact img[src*="github"] {
+  filter: invert(1);
+}
+
+/* CSS keeps restyling itself. Fixed height so font swaps don't move the page */
+#look-at-my-fancy-css {
+  position: relative;
+  width: fit-content;
+  height: 1.6em;
+  transform-origin: left center;
+}
+
+/* Only shows during the hacker outfit. The empty "" hides it from screen readers */
+#look-at-my-fancy-css::after {
+  content: "😎" / "";
+  position: absolute;
+  left: calc(100% + 0.3em);
+  opacity: 0;
+}
+
 @media (hover: hover) {
   .in-page-nav a:hover {
-    border-color: var(--base-color);
-  }
-
-  .contact a:hover {
-    opacity: 0.5;
-    transition: 0.3s ease-in-out;
-  }
-
-}
-
-/*responsive */
-
-@media screen and (min-width: 526px) {
-  .home-main {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "welcome welcome"
-      "tldr tldr"
-      "contact contact";
-  }
-  .welcome {
-    grid-area: welcome;
-  }
-
-  .tldr {
-    grid-area: tldr;
-  }
-
-  .contact {
-    grid-area: contact;
-  }
-
-  nav {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+    border-color: var(--accent);
   }
 }
 
-@media screen and (min-width: 930px) {
-  .home-main {
-    gap: 1rem;
+@media (prefers-reduced-motion: no-preference) {
+  /* Cross-fade between pages */
+  @view-transition {
+    navigation: auto;
   }
 
-  .home-main section {
-    padding: 2em;
+  #look-at-my-fancy-css {
+    animation: outfits 3.5s step-end infinite;
   }
 
-  .home-main .contact {
-    padding: 0.4em;
+  /* Keep the same duration as outfits */
+  #look-at-my-fancy-css::after {
+    animation: sunglasses 3.5s step-end infinite;
+  }
+
+  @media (hover: hover) {
+    .contact a:hover {
+      transform: translateY(-3px);
+    }
   }
 }
 
-@media screen and (min-width: 1500px) {
-  .home-main {
-    gap: 1.6rem;
+/* Every outfit sets every property, or the previous one's leftovers show */
+@keyframes outfits {
+  0% {
+    font: 400 1em/1.6 "Figtree", Verdana, sans-serif;
+    color: var(--text);
+    background: none;
+    text-shadow: none;
+    transform: none;
   }
-
-  .home-main section {
-    padding: 2.4em;
+  /* Fashion magazine */
+  28% {
+    font: italic 400 1em/1.6 Didot, "Times New Roman", serif;
+    color: white;
+    background: none;
+    text-shadow: none;
+    transform: scale(1.4);
+  }
+  /* Hacker */
+  37% {
+    font: 700 1em/1.6 "Courier New", monospace;
+    color: lime;
+    background: none;
+    text-shadow: 0 0 8px lime;
+    transform: none;
+  }
+  /* Meme */
+  46% {
+    font: 400 1em/1.6 Impact, sans-serif;
+    color: white;
+    background: none;
+    text-shadow: 2px 2px 0 red;
+    transform: scale(1.3) rotate(-8deg);
+  }
+  /* Birthday invitation */
+  55% {
+    font: 700 1em/1.6 "Comic Sans MS", cursive;
+    color: yellow;
+    background: hotpink;
+    text-shadow: 2px 2px 0 blue;
+    transform: rotate(6deg);
+  }
+  /* Wild west */
+  64% {
+    font: 400 1em/1.6 Rockwell, Georgia, serif;
+    color: saddlebrown;
+    background: wheat;
+    text-shadow: none;
+    transform: scaleX(1.6);
+  }
+  /* Horror film */
+  73% {
+    font: 400 1em/1.6 Papyrus, fantasy;
+    color: red;
+    background: none;
+    text-shadow: 0 4px 6px darkred;
+    transform: skewX(-25deg) scale(1.3);
+  }
+  /* 3D WordArt */
+  82% {
+    font: 700 1em/1.6 "Arial Black", sans-serif;
+    color: cyan;
+    background: none;
+    text-shadow: 1px 1px 0 magenta, 2px 2px 0 magenta, 3px 3px 0 purple;
+    transform: skewY(-10deg);
+  }
+  /* Forgot which way is up */
+  91% {
+    font: 400 1em/1.6 "Brush Script MT", cursive;
+    color: orange;
+    background: none;
+    text-shadow: none;
+    transform: scale(1.3, -1.3);
   }
 }
 
-@media screen and (min-width: 2600px) and (min-height: 950px) {
-  .home-main {
-    display: flex;
-    flex-direction: column;
-    gap: 7em;
+@keyframes sunglasses {
+  37% {
+    opacity: 1;
   }
-
-  header > h1 {
-    font-size: 6em;
-  }
-
-  .home-main h2 {
-    font-size: 3em;
-    font-weight: bold;
-  }
-  .in-page-nav a {
-    font-size: 1.7em;
-  }
-
-  .welcome p,
-  ul li {
-    text-align: center;
-    font-size: 2.5em;
-    list-style-type: none;
-  }
-
-  .about-main p {
-    font-size: 2em;
-  }
-
-  .about-main section h2 {
-    font-size: 3em;
-  }
-
-  .about-main h3 {
-    font-size: 3em;
-  }
-
-  figcaption {
-    font-size: 1.3em;
+  46% {
+    opacity: 0;
   }
 }
